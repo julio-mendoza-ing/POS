@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # URL de PocketBase accesible desde el contenedor (SSR)
+      - POCKETBASE_URL=http://host.docker.internal:8090
+      # URL de PocketBase accesible desde el navegador (Client)
+      - NEXT_PUBLIC_POCKETBASE_URL=http://localhost:8090
+      - NODE_ENV=production
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

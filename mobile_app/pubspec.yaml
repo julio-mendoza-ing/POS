@@ -1,0 +1,62 @@
+name: mobile_app
+description: Sistema POS Local - Aplicación Móvil
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Core
+  pocketbase: ^0.18.0
+  
+  # State Management
+  flutter_riverpod: ^2.4.0
+  riverpod_annotation: ^2.3.0
+  
+  # QR Scanner
+  # qr_code_scanner: ^1.0.1
+  mobile_scanner: ^3.5.0
+  
+  # Local Database (offline)
+  sembast: ^3.7.0
+  path_provider: ^2.1.0
+  
+  # PDF & Printing
+  pdf: ^3.10.0
+  printing: ^5.12.0
+  
+  # Utils
+  intl: ^0.19.0
+  uuid: ^4.0.0
+  shared_preferences: ^2.2.0
+  
+  # UI
+  cupertino_icons: ^1.0.6
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  riverpod_generator: ^2.3.0
+  build_runner: ^2.4.0
+
+flutter:
+  uses-material-design: true
+
+  # Assets
+  # assets:
+  #   - images/
+  #   - icons/
+
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: fonts/Inter-Regular.ttf
+  #       - asset: fonts/Inter-Bold.ttf
+  #         weight: 700

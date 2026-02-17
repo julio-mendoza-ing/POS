@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build: 
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: pos-dashboard
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_POCKETBASE_URL=http://host.docker.internal:8090
+    # Si tienes una red específica para tu backend, descomenta y ajústala:
+    # networks:
+    #   - pos-network
+
+# networks:
+#   pos-network:
+#     external: true
